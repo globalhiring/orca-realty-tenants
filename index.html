@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tenants — Orca Realty Inc.</title>
+  <meta name="description" content="Find your next rental home or manage your current tenancy with Orca Realty Inc. across Vancouver and the Lower Mainland."/>
+
+  <!-- Montserrat — matches owners page exactly -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet"/>
+
+  <style>
+    /* ══ EXACT SAME DESIGN SYSTEM AS OWNERS PAGE ══ */
+    :root {
+      --green:       #C9A96E;
+      --green-hover: #B8924E;
+      --green-light: #F7F0E3;
+      --black:       #111111;
+      --dark:        #1a1a1a;
+      --charcoal:    #333333;
+      --mid:         #666666;
+      --light-gray:  #999999;
+      --border:      #dddddd;
+      --bg-light:    #f7f7f7;
+      --bg-section:  #f2f2f2;
+      --white:       #ffffff;
+
+      --font-head: 'Montserrat', 'Trebuchet MS', 'Gill Sans', Arial, sans-serif;
+      --font-body: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+
+      --t: 0.25s ease;
+      --shadow: 0 2px 16px rgba(0,0,0,0.1);
+      --shadow-md: 0 6px 32px rgba(0,0,0,0.14);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body { font-family: var(--font-body); color: var(--dark); background: var(--white); line-height: 1.65; overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 2rem; }
+    .section     { padding: 5rem 0; }
+    .section-gray  { background: var(--bg-section); }
+    .section-light { background: var(--bg-light); }
+    .section-dark  { background: var(--dark); }
+    .section-black { background: var(--black); }
+
+    h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.2; }
+
+    /* ══ BUTTONS — identical to owners page ══ */
+    .green-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+      background: var(--green); color: var(--white);
+      font-family: var(--font-head); font-size: 0.78rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 0.9rem 2rem; border: none; cursor: pointer; transition: var(--t);
+    }
+    .green-btn:hover { background: var(--green-hover); transform: translateY(-1px); }
+
+    .outline-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+      background: transparent; color: var(--white);
+      font-family: var(--font-head); font-size: 0.78rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 0.85rem 2rem; border: 2px solid rgba(255,255,255,0.6); cursor: pointer; transition: var(--t);
+    }
+    .outline-btn:hover { background: rgba(255,255,255,0.12); border-color: var(--white); }
+
+    .dark-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+      background: var(--charcoal); color: var(--white);
+      font-family: var(--font-head); font-size: 0.78rem; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 0.8rem 1.75rem; border: none; cursor: pointer; transition: var(--t);
+    }
+    .dark-btn:hover { background: var(--black); }
+
+    .outline-dark {
+      display: inline-flex; align-items: center; justify-content: center;
+      background: transparent; color: var(--green);
+      font-family: var(--font-head); font-size: 0.78rem; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 0.8rem 1.75rem; border: 2px solid var(--green); cursor: pointer; transition: var(--t);
+    }
+    .outline-dark:hover { background: var(--green); color: var(--white); }
+
+    /* ══ SECTION HEADER — identical to owners page ══ */
+    .sec-head { text-align: center; margin-bottom: 3.5rem; }
+    .sec-head .tag {
+      display: inline-block; background: var(--green); color: var(--white);
+      font-family: var(--font-head); font-size: 0.65rem; font-weight: 700;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      padding: 0.3rem 0.9rem; margin-bottom: 0.9rem;
+    }
+    .sec-head h2 { font-size: clamp(1.7rem, 3vw, 2.5rem); font-weight: 800; color: var(--dark); letter-spacing: 0.01em; text-transform: uppercase; margin-bottom: 0.6rem; }
+    .sec-head p  { font-size: 0.9rem; color: var(--mid); max-width: 580px; margin: 0 auto; line-height: 1.7; }
+    .sec-head.light h2 { color: var(--white); }
+    .sec-head.light p  { color: rgba(255,255,255,0.65); }
+    .sec-head.light .tag { background: rgba(255,255,255,0.15); }
+
+    /* ══ HEADER ══ */
+    .site-header {
+      position: sticky; top: 0; z-index: 200;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 8px rgba(0,0,0,0.08);
+    }
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 76px; padding: 0 2rem; max-width: 1400px; margin: 0 auto; gap: 1.5rem;
+    }
+    .logo { display: flex; align-items: center; flex-shrink: 0; }
+
+    .main-nav { display: flex; align-items: center; flex: 1; justify-content: center; gap: 0; }
+    .nav-item { position: relative; }
+    .nav-link {
+      display: block; padding: 0.5rem 1.1rem;
+      font-family: var(--font-head); font-size: 0.78rem; font-weight: 600;
+      color: var(--dark); letter-spacing: 0.06em; text-transform: uppercase;
+      transition: var(--t);
+    }
+    .nav-link:hover, .nav-link.active { color: var(--green); }
+    .nav-link.active { border-bottom: 2px solid var(--green); }
+
+    .dropdown {
+      position: absolute; top: 100%; left: 0;
+      background: var(--white); border: 1px solid var(--border);
+      border-top: 3px solid var(--green);
+      min-width: 200px; box-shadow: var(--shadow-md);
+      opacity: 0; visibility: hidden; transform: translateY(-4px); transition: var(--t);
+      z-index: 300;
+    }
+    .nav-item:hover .dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
+    .dropdown a {
+      display: block; padding: 0.6rem 1.1rem;
+      font-size: 0.78rem; font-weight: 500; color: var(--charcoal);
+      border-bottom: 1px solid var(--border); transition: var(--t);
+    }
+    .dropdown a:last-child { border-bottom: none; }
+    .dropdown a:hover { background: var(--green-light); color: var(--green); }
+
+    .header-search { display: flex; align-items: center; gap: 0; flex-shrink: 0; }
+    .search-input {
+      border: 1px solid var(--border); border-right: none;
+      padding: 0.6rem 1rem; font-family: var(--font-body); font-size: 0.82rem;
+      color: var(--dark); width: 220px; outline: none; background: var(--white);
+    }
+    .search-input::placeholder { color: var(--light-gray); }
+    .search-input:focus { border-color: var(--charcoal); }
+    .search-btn {
+      background: var(--charcoal); color: var(--white);
+      font-family: var(--font-head); font-size: 0.78rem; font-weight: 700;
+      letter-spacing: 0.06em; padding: 0.62rem 1.25rem; border: none; cursor: pointer;
+      transition: var(--t); white-space: nowrap;
+    }
+    .search-btn:hover { background: var(--black); }
+
+    /* Hamburger */
+    .ham-btn {
+      display: none; flex-direction: column; justify-content: center; gap: 5px;
+      width: 40px; height: 40px; background: none; border: none; cursor: pointer; padding: 6px; flex-shrink: 0;
+    }
+    .ham-btn span { display: block; height: 2px; background: var(--dark); border-radius: 2px; transition: var(--t); }
+    .ham-btn.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .ham-btn.open span:nth-child(2) { opacity: 0; }
+    .ham-btn.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile nav drawer */
+    .mobile-nav {
+      display: none; position: fixed; inset: 76px 0 0 0; z-index: 190;
+      background: var(--white); overflow-y: auto;
+      padding: 1.5rem 2rem 3rem;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+      border-top: 1px solid var(--border);
+    }
+    .mobile-nav.open { display: block; }
+    .mobile-nav a {
+      display: block; padding: 0.85rem 0;
+      font-family: var(--font-head); font-size: 0.88rem; font-weight: 700;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--dark); border-bottom: 1px solid var(--border); transition: var(--t);
+    }
+    .mobile-nav a:hover { color: var(--green); padding-left: 0.5rem; }
+    .mobile-nav a.sub { font-weight: 600; font-size: 0.8rem; letter-spacing: 0.04em; color: var(--mid); padding-left: 1rem; text-transform: none; }
+
+    /* ══ HERO ══ */
+    @keyframes hFadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes hFadeIn { from{opacity:0} to{opacity:1} }
+    @keyframes shimmer { 0%{background-position:200% center} 100%{background-position:-200% center} }
+    @keyframes scrollBob { 0%,100%{transform:translateX(-50%) translateY(0);opacity:.5} 50%{transform:translateX(-50%) translateY(8px);opacity:1} }
+
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: 1fr auto;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background-image: url('https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1600&q=80');
+      background-size: cover;
+      background-position: center 30%;
+      background-repeat: no-repeat;
+      transform: scale(1.04);
+    }
+    .hero-bg::before {
+      content:''; position:absolute; inset:0;
+      background: linear-gradient(110deg, rgba(0,0,0,.84) 0%, rgba(0,0,0,.58) 50%, rgba(0,0,0,.38) 100%);
+    }
+    .hero-bg::after {
+      content:''; position:absolute; inset:0;
+      background: linear-gradient(to top, rgba(0,0,0,.6) 0%, transparent 55%);
+    }
+
+    .hero-inner {
+      position: relative; z-index: 3;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      max-width: 1240px; margin: 0 auto;
+      padding: 7rem 2.5rem 2rem;
+      gap: 3rem; width: 100%;
+    }
+    .hero-left { display: flex; flex-direction: column; align-items: flex-start; }
+
+    .hero-h1 {
+      font-family: var(--font-head); font-weight: 900; color: var(--white);
+      font-size: clamp(2.4rem, 4.5vw, 4rem);
+      line-height: 1.06; letter-spacing: -.01em; text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      animation: hFadeUp .75s ease .2s both;
+    }
+    .hero-h1 .line-green {
+      display: block; color: var(--green);
+      background: linear-gradient(90deg, #C9A96E, #e0c08a, #C9A96E);
+      background-size: 200% auto;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 4s linear 1.5s infinite;
+    }
+    /* pastel beige for main title words */
+    .hero-h1 .line-white { display: block; color: #F2E8D9; }
+
+    .hero-desc {
+      font-size: clamp(.9rem, 1.3vw, 1rem); color: rgba(255,255,255,.78);
+      line-height: 1.82; margin-bottom: 2.2rem; max-width: 480px;
+      animation: hFadeUp .75s ease .32s both;
+    }
+
+    .hero-cta-group {
+      display: flex; flex-direction: column; gap: .85rem; width: 100%; max-width: 400px;
+      animation: hFadeUp .75s ease .44s both;
+    }
+    .hero-cta-main {
+      display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
+      background: var(--green); color: var(--white);
+      font-family: var(--font-head); font-size: .82rem; font-weight: 800;
+      letter-spacing: .1em; text-transform: uppercase;
+      padding: 1.1rem 2rem; border: none; cursor: pointer; transition: var(--t);
+      text-decoration: none;
+    }
+    .hero-cta-main:hover { background: var(--green-hover); transform: translateY(-2px); }
+    .hero-cta-main svg { width:16px; height:16px; stroke:currentColor; fill:none; stroke-width:2.5; flex-shrink:0; }
+
+    .hero-cta-sub-row { display: flex; gap: .75rem; }
+    .hero-cta-ghost {
+      flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
+      background: transparent; color: rgba(255,255,255,.85);
+      font-family: var(--font-head); font-size: .75rem; font-weight: 700;
+      letter-spacing: .08em; text-transform: uppercase;
+      padding: .85rem 1.2rem; border: 1.5px solid rgba(255,255,255,.38); cursor: pointer; transition: var(--t);
+      text-decoration: none;
+    }
+    .hero-cta-ghost:hover { background:rgba(255,255,255,.1); border-color:rgba(255,255,255,.7); }
+    .hero-cta-ghost svg { width:14px; height:14px; stroke:currentColor; fill:none; stroke-width:2.5; flex-shrink:0; }
+
+    .hero-trust-row {
+      display: flex; align-items: center; gap: 1.5rem; margin-top: 2rem; flex-wrap: wrap;
+      animation: hFadeIn .8s ease .6s both;
+    }
+    .hero-trust-item {
+      display: flex; align-items: center; gap: .4rem;
+      font-size: .72rem; color: rgba(255,255,255,.6); font-family: var(--font-head);
+      letter-spacing: .06em; text-transform: uppercase;
+    }
+    .hero-trust-item svg { width:14px; height:14px; stroke:var(--green); fill:none; stroke-width:2.5; flex-shrink:0; }
+
+    /* Right column — decorative stat card */
+    .hero-right {
+      position: relative; display: flex; align-items: center; justify-content: center;
+      min-height: 360px;
+    }
+    .hero-stat-card {
+      background: rgba(255,255,255,0.07); backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.14); border-top: 3px solid var(--green);
+      padding: 2.5rem 2rem; width: 100%; max-width: 360px;
+      animation: hFadeIn .8s ease .5s both;
+    }
+    .hero-stat-card h3 {
+      font-family: var(--font-head); font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 0.2em; text-transform: uppercase; color: var(--green); margin-bottom: 1.5rem;
+    }
+    .stat-row {
+      display: flex; justify-content: space-between;
+      border-bottom: 1px solid rgba(255,255,255,0.1); padding: 1rem 0;
+    }
+    .stat-row:last-child { border-bottom: none; }
+    .stat-num { font-family: var(--font-head); font-size: 2rem; font-weight: 900; color: var(--white); line-height: 1; }
+    .stat-label { font-size: 0.7rem; color: rgba(255,255,255,0.45); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 0.25rem; }
+
+    /* Hero bottom */
+    .hero-bottom { position: relative; z-index: 4; width: 100%; }
+
+    .hero-stats {
+      display: flex; justify-content: center; width: 100%;
+      background: rgba(8,8,8,.78); backdrop-filter: blur(14px);
+      border-top: 1px solid rgba(255,255,255,.08);
+    }
+    .hero-stat {
+      flex: 1; min-width: 120px; padding: 1.1rem 1rem; text-align: center;
+      border-right: 1px solid rgba(255,255,255,.07);
+    }
+    .hero-stat:last-child { border-right: none; }
+    .hero-stat-num { font-family: var(--font-head); font-size: 1.65rem; font-weight: 900; color: var(--green); line-height: 1; display: block; }
+    .hero-stat-label { font-size: .64rem; color: rgba(255,255,255,.5); text-transform: uppercase; letter-spacing: .1em; margin-top: .25rem; display: block; }
+
+    .hero-tab-bar {
+      display: grid; grid-template-columns: repeat(3,1fr); width: 100%;
+      border-top: 1px solid rgba(255,255,255,.06);
+    }
+    .hero-tab {
+      background: var(--black); color: rgba(255,255,255,.7);
+      font-family: var(--font-head); font-size: .78rem; font-weight: 700;
+      letter-spacing: .1em; text-transform: uppercase;
+      padding: 1.1rem 1rem; border: none; border-right: 1px solid rgba(255,255,255,.06);
+      cursor: pointer; transition: var(--t); text-align: center;
+      text-decoration: none; display: flex; align-items: center; justify-content: center; gap: .5rem;
+      border-bottom: 3px solid transparent;
+    }
+    .hero-tab:last-child { border-right: none; }
+    .hero-tab:hover { color: var(--white); border-bottom-color: var(--green); background: rgba(255,255,255,.04); }
+    .hero-tab.active { color: var(--white); border-bottom-color: var(--green); }
+    .hero-tab svg { width:14px; height:14px; stroke:var(--green); fill:none; stroke-width:2.5; flex-shrink:0; }
+
+    .hero-scroll {
+      position: absolute; bottom: 5.5rem; left: 50%; z-index: 5;
+      display: flex; flex-direction: column; align-items: center; gap: .3rem;
+      color: rgba(255,255,255,.38); font-size: .58rem; letter-spacing: .15em;
+      text-transform: uppercase; font-family: var(--font-head);
+      animation: scrollBob 2.4s ease infinite; cursor: pointer;
+    }
+    .hero-scroll svg { width:18px; height:18px; stroke:currentColor; fill:none; stroke-width:2; }
+
+    /* ══ TRUST STRIP ══ */
+    .trust-strip { background: var(--white); border-bottom: 1px solid var(--border); padding: 1rem 0; }
+    .trust-row { display: flex; align-items: center; justify-content: center; gap: 2.5rem; flex-wrap: wrap; }
+    .trust-item { display: flex; align-items: center; gap: 0.4rem; font-size: 0.75rem; font-weight: 600; color: var(--mid); text-transform: uppercase; letter-spacing: 0.06em; }
+    .trust-item::before { content: '✓'; color: var(--green); font-weight: 900; }
+
+    /* ══ INTRO BAND ══ */
+    .intro-band {
+      background: var(--dark); padding: 2.5rem 0; text-align: center;
+      border-top: 3px solid var(--green);
+    }
+    .intro-band h2 { font-family: var(--font-head); font-size: clamp(1.4rem, 2.5vw, 1.9rem); font-weight: 800; color: var(--white); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 0.5rem; }
+    .intro-band p  { font-size: 0.9rem; color: rgba(255,255,255,0.6); max-width: 640px; margin: 0 auto; }
+
+    /* ══ TWO-PATH CARDS ══ */
+    .path-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .path-card {
+      background: var(--white); border: 1px solid var(--border);
+      border-top: 4px solid var(--green); padding: 2.25rem 2rem;
+      transition: var(--t);
+    }
+    .path-card:hover { box-shadow: var(--shadow-md); transform: translateY(-4px); }
+    .path-icon {
+      width: 48px; height: 48px; background: var(--green-light);
+      display: flex; align-items: center; justify-content: center; margin-bottom: 1.25rem;
+    }
+    .path-icon svg { width: 22px; height: 22px; stroke: var(--green); fill: none; stroke-width: 2; }
+    .path-card h3 { font-size: 1.15rem; font-weight: 800; color: var(--dark); text-transform: uppercase; letter-spacing: 0.02em; margin-bottom: 0.65rem; }
+    .path-card p { font-size: 0.85rem; color: var(--mid); line-height: 1.7; margin-bottom: 1.5rem; }
+
+    /* ══ HOW IT WORKS (dark) ══ */
+    .process-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.5rem; }
+    .proc-card { border: 1px solid rgba(255,255,255,0.1); padding: 1.75rem; transition: var(--t); }
+    .proc-card:hover { background: rgba(255,255,255,0.06); border-color: var(--green); }
+    .proc-num { font-family: var(--font-head); font-size: 3rem; font-weight: 900; color: var(--green); opacity: 0.35; line-height: 1; margin-bottom: 0.4rem; }
+    .proc-icon { width: 36px; height: 36px; background: rgba(201,169,110,0.15); display: flex; align-items: center; justify-content: center; margin-bottom: 0.85rem; }
+    .proc-icon svg { width: 18px; height: 18px; stroke: var(--green); fill: none; stroke-width: 2; }
+    .proc-card h3 { font-size: 1rem; font-weight: 700; color: var(--white); margin-bottom: 0.55rem; text-transform: uppercase; letter-spacing: 0.03em; }
+    .proc-card p  { font-size: 0.8rem; color: rgba(255,255,255,0.55); line-height: 1.65; }
+
+    /* ══ LISTINGS ══ */
+    .listings-head { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-bottom: 2.5rem; }
+    .listings-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+    .listing-card {
+      background: var(--white); border: 1px solid var(--border);
+      border-top: 4px solid var(--green); transition: var(--t); overflow: hidden;
+    }
+    .listing-card:hover { box-shadow: var(--shadow-md); transform: translateY(-4px); }
+    .listing-img { position: relative; height: 200px; overflow: hidden; }
+    .listing-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+    .listing-card:hover .listing-img img { transform: scale(1.04); }
+    .price-badge {
+      position: absolute; bottom: 0; left: 0;
+      background: var(--green); color: var(--white);
+      font-family: var(--font-head); font-size: 0.78rem; font-weight: 700;
+      padding: 0.35rem 0.9rem; letter-spacing: 0.06em;
+    }
+    .listing-body { padding: 1.25rem 1.5rem; }
+    .listing-body h3 { font-size: 0.95rem; font-weight: 800; color: var(--dark); text-transform: uppercase; letter-spacing: 0.02em; margin-bottom: 0.2rem; line-height: 1.3; }
+    .listing-neighbourhood { font-size: 0.72rem; color: var(--light-gray); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 0.9rem; }
+    .listing-meta { display: flex; gap: 1rem; padding: 0.75rem 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-bottom: 0.9rem; }
+    .listing-meta span { font-size: 0.75rem; color: var(--mid); display: flex; align-items: center; gap: 0.3rem; }
+    .agent-row { display: flex; align-items: center; gap: 0.65rem; }
+    .agent-av {
+      width: 32px; height: 32px; background: var(--green);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-head); font-size: 0.72rem; font-weight: 700; color: var(--white);
+      flex-shrink: 0;
+    }
+    .agent-av.dark { background: var(--charcoal); }
+    .agent-av.mid  { background: var(--mid); }
+    .agent-name { font-family: var(--font-head); font-size: 0.78rem; font-weight: 700; color: var(--dark); }
+    .agent-role { font-size: 0.68rem; color: var(--light-gray); }
+    .listings-cta { text-align: center; margin-top: 2.5rem; }
+
+    /* ══ PORTAL (dark) ══ */
+    .portal-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; margin-bottom: 4rem; }
+    .portal-card { border: 1px solid rgba(255,255,255,0.1); border-top: 3px solid var(--green); padding: 1.75rem; transition: var(--t); }
+    .portal-card:hover { background: rgba(255,255,255,0.06); }
+    .portal-icon { width: 36px; height: 36px; background: rgba(201,169,110,0.15); display: flex; align-items: center; justify-content: center; margin-bottom: 0.85rem; }
+    .portal-icon svg { width: 18px; height: 18px; stroke: var(--green); fill: none; stroke-width: 2; }
+    .portal-card h4 { font-size: 0.95rem; font-weight: 700; color: var(--white); text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 0.5rem; }
+    .portal-card p { font-size: 0.8rem; color: rgba(255,255,255,0.55); line-height: 1.65; margin-bottom: 1rem; }
+    .portal-link { font-family: var(--font-head); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--green); transition: var(--t); }
+    .portal-link:hover { color: var(--white); }
+
+    /* Contact form (light panel on dark bg) */
+    .cform {
+      max-width: 680px; margin: 0 auto;
+      background: var(--white); border: 1px solid var(--border);
+      border-top: 4px solid var(--green); padding: 2.25rem;
+    }
+    .cform h3 { font-family: var(--font-head); font-size: 1.3rem; font-weight: 800; color: var(--dark); text-transform: uppercase; margin-bottom: 0.3rem; }
+    .cform .desc { font-size: 0.82rem; color: var(--mid); margin-bottom: 1.75rem; }
+    .cgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; }
+    .cfield { display: flex; flex-direction: column; gap: 0.28rem; }
+    .clabel { font-family: var(--font-head); font-size: 0.65rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--charcoal); }
+    .cinput { background: var(--bg-light); border: 1px solid var(--border); padding: 0.72rem 0.9rem; font-family: var(--font-body); font-size: 0.83rem; color: var(--dark); width: 100%; outline: none; transition: var(--t); }
+    .cinput::placeholder { color: var(--light-gray); }
+    .cinput:focus { border-color: var(--green); background: var(--white); }
+    textarea.cinput { resize: vertical; min-height: 100px; }
+    .full { grid-column: 1/-1; }
+
+    /* ══ FAQ — identical style to owners ══ */
+    .faq-wrap { max-width: 820px; margin: 0 auto; }
+    .faq-item { border-bottom: 1px solid var(--border); }
+    .faq-item:first-child { border-top: 1px solid var(--border); }
+    .faq-btn { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.15rem 0; background: none; border: none; cursor: pointer; text-align: left; transition: var(--t); }
+    .faq-btn:hover .faq-q { color: var(--green); }
+    .faq-q { font-family: var(--font-head); font-size: 0.88rem; font-weight: 700; color: var(--dark); letter-spacing: 0.01em; }
+    .faq-plus { width: 24px; height: 24px; background: var(--green); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--white); font-size: 1.1rem; font-weight: 300; line-height: 1; transition: var(--t); }
+    .faq-btn.open .faq-plus { background: var(--dark); transform: rotate(45deg); }
+    .faq-body { max-height: 0; overflow: hidden; transition: max-height 0.4s cubic-bezier(0.4,0,0.2,1); }
+    .faq-body.open { max-height: 500px; }
+    .faq-body-in { padding: 0 0 1.25rem; }
+    .faq-body-in p { font-size: 0.85rem; color: var(--mid); line-height: 1.75; }
+
+    /* ══ TESTIMONIALS (dark) — identical to owners ══ */
+    .testi-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+    .testi-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-top: 3px solid var(--green); padding: 1.75rem; transition: var(--t); }
+    .testi-card:hover { background: rgba(255,255,255,0.09); }
+    .stars { color: #f5c518; font-size: 0.85rem; letter-spacing: 0.06em; margin-bottom: 0.9rem; }
+    .testi-text { font-size: 0.85rem; color: rgba(255,255,255,0.7); font-style: italic; line-height: 1.7; margin-bottom: 1.25rem; }
+    .testi-foot { display: flex; align-items: center; gap: 0.65rem; }
+    .testi-av { width: 36px; height: 36px; background: var(--green); display: flex; align-items: center; justify-content: center; font-family: var(--font-head); font-size: 0.85rem; font-weight: 700; color: var(--white); }
+    .testi-av.dark2 { background: var(--charcoal); }
+    .testi-av.mid2  { background: var(--mid); }
+    .testi-name { font-family: var(--font-head); font-size: 0.8rem; font-weight: 700; color: var(--white); text-transform: uppercase; letter-spacing: 0.04em; }
+    .testi-loc  { font-size: 0.68rem; color: rgba(255,255,255,0.4); }
+
+    /* ══ CTA BAND — identical to owners ══ */
+    .cta-band { background: var(--green); padding: 4.5rem 0; text-align: center; }
+    .cta-band h2 { font-family: var(--font-head); font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 900; color: var(--white); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.6rem; }
+    .cta-band p  { font-size: 0.92rem; color: rgba(255,255,255,0.9); margin-bottom: 2rem; max-width: 480px; margin-left: auto; margin-right: auto; }
+    .cta-row { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    /* ══ FOOTER — identical to owners ══ */
+    .site-footer { background: var(--black); color: rgba(255,255,255,0.55); padding: 4rem 0 0; }
+    .foot-grid { display: grid; grid-template-columns: 1.5fr 1.2fr 1fr 1fr 1.4fr; gap: 2.5rem; margin-bottom: 3.5rem; }
+    .ft-tag { font-size: 0.82rem; color: rgba(255,255,255,0.5); line-height: 1.7; max-width: 240px; margin-bottom: 1.5rem; margin-top: 1rem; }
+    .socials { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    .soc { width: 30px; height: 30px; background: rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; font-size: 0.62rem; color: rgba(255,255,255,0.5); transition: var(--t); }
+    .soc:hover { background: var(--green); color: var(--white); }
+    .soc svg { width: 14px; height: 14px; fill: currentColor; }
+    .ft-col h4 { font-family: var(--font-head); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--white); margin-bottom: 1.1rem; }
+    .ft-links { display: grid; gap: 0.4rem; }
+    .ft-links a { font-size: 0.8rem; color: rgba(255,255,255,0.45); transition: var(--t); }
+    .ft-links a:hover { color: var(--green); }
+    .offices { display: grid; gap: 1.25rem; }
+    .off-lbl  { font-family: var(--font-head); font-size: 0.62rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--green); margin-bottom: 0.3rem; }
+    .off-addr { font-size: 0.78rem; color: rgba(255,255,255,0.45); line-height: 1.55; }
+    .foot-base { border-top: 1px solid rgba(255,255,255,0.08); padding: 1.25rem 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+    .foot-base p { font-size: 0.7rem; color: rgba(255,255,255,0.3); }
+    .legal { display: flex; gap: 1.5rem; }
+    .legal a { font-size: 0.7rem; color: rgba(255,255,255,0.3); transition: var(--t); }
+    .legal a:hover { color: rgba(255,255,255,0.65); }
+
+    /* ══ REVEAL ══ */
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.5s ease, transform 0.5s ease; }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+    .d1{transition-delay:.1s} .d2{transition-delay:.2s} .d3{transition-delay:.3s} .d4{transition-delay:.4s}
+
+    /* ══ BACK TO TOP ══ */
+    #bt { position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 300; width: 42px; height: 42px; background: var(--green); border: none; display: flex; align-items: center; justify-content: center; cursor: pointer; opacity: 0; transform: translateY(16px); transition: var(--t); }
+    #bt.show { opacity: 1; transform: translateY(0); }
+    #bt:hover { background: var(--green-hover); }
+    #bt svg { width: 16px; height: 16px; stroke: var(--white); fill: none; stroke-width: 2.5; }
+
+    /* ══ RESPONSIVE ══ */
+    @media(max-width:1024px){
+      .path-grid { grid-template-columns: 1fr; }
+      .process-grid { grid-template-columns: repeat(2,1fr); }
+      .listings-grid { grid-template-columns: repeat(2,1fr); }
+      .portal-grid { grid-template-columns: 1fr 1fr; }
+      .foot-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media(max-width:900px){
+      .hero-inner { grid-template-columns: 1fr; padding-top: 5rem; }
+      .hero-left { align-items: center; text-align: center; }
+      .hero-desc { margin-left: auto; margin-right: auto; }
+      .hero-cta-group { align-items: center; }
+      .hero-trust-row { justify-content: center; }
+      .hero-right { min-height: auto; }
+    }
+    @media(max-width:768px){
+      .ham-btn { display: flex; }
+      .main-nav { display: none; }
+      .header-search { display: none; }
+      .listings-grid { grid-template-columns: 1fr; }
+      .testi-grid { grid-template-columns: 1fr; }
+      .portal-grid { grid-template-columns: 1fr; }
+      .cgrid { grid-template-columns: 1fr; }
+      .hero-tab { font-size:.68rem; padding:1rem .5rem; }
+      .hero-tab svg { display:none; }
+      .hero-cta-sub-row { flex-direction: column; }
+    }
+    @media(max-width:520px){
+      .foot-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ HEADER ══ -->
+<header class="site-header">
+  <div class="header-inner">
+
+    <div class="logo">
+      <img src="https://orcarealty.ca/wp-content/uploads/2020/10/orca-realty-logo.png" alt="Orca Realty Inc." style="height:64px;width:auto;display:block;"/>
+    </div>
+
+    <nav class="main-nav" id="main-nav">
+      <div class="nav-item"><a class="nav-link" href="https://orcarealty.ca/">HOME</a></div>
+      <div class="nav-item"><a class="nav-link" href="https://orcarealty.ca/landlords/">LANDLORDS</a></div>
+      <div class="nav-item">
+        <a class="nav-link" href="https://orcarealty.ca/for-rent/">FOR RENT ▾</a>
+        <div class="dropdown">
+          <a href="https://orcarealty.ca/vancouver-rentals/">Vancouver</a>
+          <a href="https://orcarealty.ca/west-vancouver-rentals/">West Vancouver</a>
+          <a href="https://orcarealty.ca/north-vancouver-rentals/">North Vancouver</a>
+          <a href="https://orcarealty.ca/lower-mainland-rentals/">Lower Mainland</a>
+          <a href="https://orcarealty.ca/burnaby-rentals/">Burnaby</a>
+          <a href="https://orcarealty.ca/luxury-rentals/">Luxury Rentals</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a class="nav-link" href="https://orcarealty.ca/buy-sell/">BUY/SELL ▾</a>
+        <div class="dropdown">
+          <a href="https://orcarealty.ca/buying-a-home/">Buying a Home</a>
+          <a href="https://orcarealty.ca/selling-a-home/">Selling a Home</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a class="nav-link active" href="#">TENANTS ▾</a>
+        <div class="dropdown">
+          <a href="#listings">Browse Rentals</a>
+          <a href="#portal">Tenant Portal</a>
+          <a href="#faq">FAQ</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a class="nav-link" href="https://orcarealty.ca/about-us/">ABOUT US ▾</a>
+        <div class="dropdown">
+          <a href="https://orcarealty.ca/areas-we-serve/">Areas We Serve</a>
+          <a href="https://orcarealty.ca/our-team/">Our Team</a>
+          <a href="https://orcarealty.ca/blog/">Blog</a>
+        </div>
+      </div>
+      <div class="nav-item"><a class="nav-link" href="https://orcarealty.ca/contact/">CONTACT</a></div>
+    </nav>
+
+    <button class="ham-btn" id="ham-btn" aria-label="Open menu" onclick="toggleMobileMenu()">
+      <span></span><span></span><span></span>
+    </button>
+
+    <div class="header-search">
+      <input class="search-input" type="text" placeholder="Enter Property Address"/>
+      <button class="search-btn">Search</button>
+    </div>
+
+  </div>
+</header>
+
+<!-- Mobile nav drawer -->
+<div class="mobile-nav" id="mobile-nav">
+  <a href="https://orcarealty.ca/">Home</a>
+  <a href="https://orcarealty.ca/landlords/">Landlords</a>
+  <a href="https://orcarealty.ca/for-rent/">For Rent</a>
+  <a class="sub" href="https://orcarealty.ca/vancouver-rentals/">— Vancouver</a>
+  <a class="sub" href="https://orcarealty.ca/west-vancouver-rentals/">— West Vancouver</a>
+  <a class="sub" href="https://orcarealty.ca/luxury-rentals/">— Luxury Rentals</a>
+  <a href="https://orcarealty.ca/buy-sell/">Buy / Sell</a>
+  <a href="#" class="sub">— Browse Rentals</a>
+  <a href="#portal" class="sub">— Tenant Portal</a>
+  <a href="https://orcarealty.ca/about-us/">About Us</a>
+  <a class="sub" href="https://orcarealty.ca/our-team/">— Our Team</a>
+  <a href="https://orcarealty.ca/contact/">Contact</a>
+</div>
+
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+
+  <div class="hero-inner">
+
+    <div class="hero-left">
+      <h1 class="hero-h1">
+        <span class="line-white">Welcome,</span>
+        <span class="line-green">Orca Realty</span>
+        Tenants
+      </h1>
+
+      <p class="hero-desc">Find your next home or manage your current tenancy — all in one place, across Vancouver and the Lower Mainland. Simple, transparent, stress-free.</p>
+
+      <div class="hero-cta-group">
+        <a href="#listings" class="hero-cta-main">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          Find a Rental
+        </a>
+        <div class="hero-cta-sub-row">
+          <a href="#portal" class="hero-cta-ghost">
+            <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            Tenant Portal
+          </a>
+          <a href="https://orcarealty.ca/contact/" class="hero-cta-ghost">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 010 1.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            Contact Us
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-trust-row">
+        <div class="hero-trust-item">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          No Application Fee
+        </div>
+        <div class="hero-trust-item">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          48-Hour Response
+        </div>
+        <div class="hero-trust-item">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          24/7 Support
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: stat card -->
+    <div class="hero-right">
+      <div class="hero-stat-card">
+        <h3>Tenant Snapshot</h3>
+        <div class="stat-row">
+          <div><div class="stat-num">500+</div><div class="stat-label">Active Tenants</div></div>
+          <div><div class="stat-num">98%</div><div class="stat-label">Renewal Rate</div></div>
+        </div>
+        <div class="stat-row">
+          <div><div class="stat-num">24h</div><div class="stat-label">Avg Response</div></div>
+          <div><div class="stat-num">12+</div><div class="stat-label">Years Serving BC</div></div>
+        </div>
+        <div class="stat-row">
+          <div style="width:100%">
+            <div class="stat-num" style="font-size:1.4rem;">Vancouver · Burnaby · West Van</div>
+            <div class="stat-label">Areas We Manage</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Stats + tab bar -->
+  <div class="hero-bottom">
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="hero-stat-num">500+</span>
+        <span class="hero-stat-label">Managed Units</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">12+</span>
+        <span class="hero-stat-label">Years in BC</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">24h</span>
+        <span class="hero-stat-label">Maintenance Response</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">4.9★</span>
+        <span class="hero-stat-label">Tenant Rating</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">98%</span>
+        <span class="hero-stat-label">Renewal Rate</span>
+      </div>
+    </div>
+    <div class="hero-tab-bar">
+      <a href="#listings" class="hero-tab active">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        Browse Rentals
+      </a>
+      <a href="#portal" class="hero-tab">
+        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Tenant Portal
+      </a>
+      <a href="#faq" class="hero-tab">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        FAQ
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-scroll" onclick="document.getElementById('trust').scrollIntoView({behavior:'smooth'})">
+    SCROLL
+    <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+</section>
+
+
+<!-- ══ TRUST STRIP ══ -->
+<div class="trust-strip" id="trust">
+  <div class="container">
+    <div class="trust-row">
+      <div class="trust-item">BC Licensed & Insured</div>
+      <div class="trust-item">Secure Online Portal</div>
+      <div class="trust-item">Transparent Leases</div>
+      <div class="trust-item">24/7 Emergency Line</div>
+      <div class="trust-item">Pet-Friendly Options</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══ INTRO BAND ══ -->
+<div class="intro-band">
+  <div class="container">
+    <h2>Vancouver's Most Tenant-Friendly Property Manager</h2>
+    <p>Straightforward applications, responsive property managers, and a self-serve portal so you spend less time chasing and more time living.</p>
+  </div>
+</div>
+
+
+<!-- ══ TWO-PATH CARDS ══ -->
+<section class="section section-light" id="paths">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="tag">Get Started</span>
+      <h2>How Can We Help You?</h2>
+      <p>Choose your path — whether you're searching for a home or already renting with us.</p>
+    </div>
+
+    <div class="path-grid">
+
+      <div class="path-card reveal d1">
+        <div class="path-icon">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+        <h3>Looking for a Home?</h3>
+        <p>Browse current listings across Vancouver and the Lower Mainland — filter by neighbourhood, beds, and budget, then book a viewing in a couple of clicks. No application fee.</p>
+        <a href="#listings" class="green-btn">Browse Rentals &nbsp;→</a>
+      </div>
+
+      <div class="path-card reveal d2">
+        <div class="path-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <h3>Already an Orca Tenant?</h3>
+        <p>Submit a maintenance request, message your property manager, pay rent, or review your lease — everything you need from your tenancy in one place, available 24/7.</p>
+        <a href="#portal" class="dark-btn">Submit a Request &nbsp;→</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ HOW IT WORKS ══ -->
+<section class="section section-dark">
+  <div class="container">
+    <div class="sec-head light reveal">
+      <span class="tag">The Process</span>
+      <h2>How Renting with Orca Works</h2>
+      <p>Four straightforward steps from first scroll to keys in hand.</p>
+    </div>
+
+    <div class="process-grid">
+
+      <div class="proc-card reveal d1">
+        <div class="proc-num">01</div>
+        <div class="proc-icon">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+        <h3>Browse Listings</h3>
+        <p>Filter by neighbourhood, price, and beds across Vancouver &amp; the Lower Mainland.</p>
+      </div>
+
+      <div class="proc-card reveal d2">
+        <div class="proc-num">02</div>
+        <div class="proc-icon">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <h3>Book a Viewing</h3>
+        <p>Pick a time that works — online, in minutes. No back-and-forth phone calls.</p>
+      </div>
+
+      <div class="proc-card reveal d3">
+        <div class="proc-num">03</div>
+        <div class="proc-icon">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </div>
+        <h3>Apply Online</h3>
+        <p>Secure digital application, signed in one place. Hear back within 48 hours.</p>
+      </div>
+
+      <div class="proc-card reveal d4">
+        <div class="proc-num">04</div>
+        <div class="proc-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <h3>Move In</h3>
+        <p>Get the keys and settle into your new home. Your property manager is a click away.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ FEATURED LISTINGS ══ -->
+<section class="section" id="listings">
+  <div class="container">
+    <div class="listings-head reveal">
+      <div>
+        <div class="sec-head" style="text-align:left;margin-bottom:0;">
+          <span class="tag">Featured</span>
+          <h2 style="margin-bottom:0.4rem;">Available Homes for Rent</h2>
+          <p style="margin:0;text-align:left;">Hand-picked listings updated weekly across Vancouver, Burnaby &amp; the North Shore.</p>
+        </div>
+      </div>
+      <a href="https://orcarealty.ca/for-rent/" class="outline-dark">All Listings &nbsp;→</a>
+    </div>
+
+    <div class="listings-grid">
+
+      <div class="listing-card reveal d1">
+        <div class="listing-img">
+          <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=600&q=80" alt="1408 Granville St" loading="lazy"/>
+          <span class="price-badge">$2,800/mo</span>
+        </div>
+        <div class="listing-body">
+          <h3>1408 Granville St — Suite 1204</h3>
+          <p class="listing-neighbourhood">Downtown · Vancouver</p>
+          <div class="listing-meta">
+            <span>🛏 2 bed</span>
+            <span>🚿 2 bath</span>
+            <span>📐 920 sqft</span>
+          </div>
+          <div class="agent-row">
+            <div class="agent-av">MP</div>
+            <div><div class="agent-name">Maya Patel</div><div class="agent-role">Property Manager</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="listing-card reveal d2">
+        <div class="listing-img">
+          <img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=600&q=80" alt="2890 W 4th Ave" loading="lazy"/>
+          <span class="price-badge">$3,450/mo</span>
+        </div>
+        <div class="listing-body">
+          <h3>2890 W 4th Ave — Townhouse 3</h3>
+          <p class="listing-neighbourhood">Kitsilano · Vancouver</p>
+          <div class="listing-meta">
+            <span>🛏 3 bed</span>
+            <span>🚿 2 bath</span>
+            <span>📐 1,240 sqft</span>
+          </div>
+          <div class="agent-row">
+            <div class="agent-av dark">BW</div>
+            <div><div class="agent-name">Benson Wang</div><div class="agent-role">Senior Agent</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="listing-card reveal d3">
+        <div class="listing-img">
+          <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=600&q=80" alt="560 Cardero St" loading="lazy"/>
+          <span class="price-badge">$2,150/mo</span>
+        </div>
+        <div class="listing-body">
+          <h3>560 Cardero St — Suite 805</h3>
+          <p class="listing-neighbourhood">Coal Harbour · Vancouver</p>
+          <div class="listing-meta">
+            <span>🛏 1 bed</span>
+            <span>🚿 1 bath</span>
+            <span>📐 640 sqft</span>
+          </div>
+          <div class="agent-row">
+            <div class="agent-av mid">PS</div>
+            <div><div class="agent-name">Priya Singh</div><div class="agent-role">Leasing Specialist</div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="listings-cta reveal">
+      <a href="https://orcarealty.ca/for-rent/" class="green-btn">View All Listings &nbsp;→</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ TENANT PORTAL ══ -->
+<section class="section section-black" id="portal">
+  <div class="container">
+    <div class="sec-head light reveal">
+      <span class="tag">Existing Tenants</span>
+      <h2>Already an Orca Tenant?</h2>
+      <p>Manage your tenancy without picking up the phone. Pay rent, file requests, and reach your property manager — anytime.</p>
+    </div>
+
+    <div class="portal-grid">
+
+      <div class="portal-card reveal d1">
+        <div class="portal-icon">
+          <svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+        </div>
+        <h4>Submit a Maintenance Request</h4>
+        <p>Report any issue — leaks, appliances, heat — 24/7. A property manager responds within one business day.</p>
+        <a href="#" class="portal-link">Open Portal →</a>
+      </div>
+
+      <div class="portal-card reveal d2">
+        <div class="portal-icon">
+          <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <h4>Contact Your Property Manager</h4>
+        <p>Direct line to the manager assigned to your building. Get answers faster, skip the hold music.</p>
+        <a href="#" class="portal-link">Open Portal →</a>
+      </div>
+
+      <div class="portal-card reveal d3">
+        <div class="portal-icon">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </div>
+        <h4>Review Your Lease</h4>
+        <p>Access your signed lease, addendums, and renewal terms anytime from your secure tenant dashboard.</p>
+        <a href="#" class="portal-link">Open Portal →</a>
+      </div>
+
+    </div>
+
+    <!-- Contact Form -->
+    <div class="cform reveal">
+      <h3>Send Us a Message</h3>
+      <p class="desc">A property manager will get back to you within one business day.</p>
+      <form onsubmit="return false;">
+        <div class="cgrid">
+          <div class="cfield">
+            <label class="clabel" for="cf-name">Name</label>
+            <input class="cinput" type="text" id="cf-name" placeholder="Jordan Lee" autocomplete="name"/>
+          </div>
+          <div class="cfield">
+            <label class="clabel" for="cf-phone">Phone</label>
+            <input class="cinput" type="tel" id="cf-phone" placeholder="(604) 555-0142" autocomplete="tel"/>
+          </div>
+          <div class="cfield">
+            <label class="clabel" for="cf-email">Email</label>
+            <input class="cinput" type="email" id="cf-email" placeholder="you@email.com" autocomplete="email"/>
+          </div>
+          <div class="cfield">
+            <label class="clabel" for="cf-address">Property Address</label>
+            <input class="cinput" type="text" id="cf-address" placeholder="1408 Granville St, Unit 1204"/>
+          </div>
+          <div class="cfield full">
+            <label class="clabel" for="cf-message">Message</label>
+            <textarea class="cinput" id="cf-message" placeholder="Tell us what's going on..."></textarea>
+          </div>
+        </div>
+        <div style="margin-top:1.25rem;">
+          <button type="submit" class="green-btn">Send Message &nbsp;→</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ FAQ ══ -->
+<section class="section section-light" id="faq">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="tag">Questions, Answered</span>
+      <h2>Frequently Asked Questions</h2>
+      <p>The things tenants ask us most often, in plain English.</p>
+    </div>
+
+    <div class="faq-wrap reveal">
+
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)">
+          <span class="faq-q">How do I apply for a rental?</span>
+          <span class="faq-plus">+</span>
+        </button>
+        <div class="faq-body">
+          <div class="faq-body-in">
+            <p>Browse our available listings, click Apply on any property, and complete our secure online application. Most applicants hear back within 48 hours of submitting a complete file.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)">
+          <span class="faq-q">What documents do I need to apply?</span>
+          <span class="faq-plus">+</span>
+        </button>
+        <div class="faq-body">
+          <div class="faq-body-in">
+            <p>We typically request government-issued photo ID, two recent pay stubs (or proof of income), a reference from your most recent landlord, and a credit reference. We'll walk you through anything extra your specific listing needs.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)">
+          <span class="faq-q">How do I report a maintenance issue?</span>
+          <span class="faq-plus">+</span>
+        </button>
+        <div class="faq-body">
+          <div class="faq-body-in">
+            <p>Existing tenants can submit a maintenance request through the Tenant Portal above — or call our after-hours line for urgent issues like flooding, no heat, or a lockout. We have a manager on call 24/7.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)">
+          <span class="faq-q">What is the pet policy?</span>
+          <span class="faq-plus">+</span>
+        </button>
+        <div class="faq-body">
+          <div class="faq-body-in">
+            <p>Pet policies vary by property. Many of our buildings welcome cats and small dogs with a pet addendum and refundable deposit. Each listing notes whether pets are allowed — filter by "Pet Friendly" when browsing.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)">
+          <span class="faq-q">How do I give notice to end my tenancy?</span>
+          <span class="faq-plus">+</span>
+        </button>
+        <div class="faq-body">
+          <div class="faq-body-in">
+            <p>BC tenants must provide at least one full rental month of written notice, ending on the last day of a rental month. You can submit notice through the portal or by email to your property manager.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-btn" onclick="toggleFaq(this)">
+          <span class="faq-q">Who do I contact in an emergency?</span>
+          <span class="faq-plus">+</span>
+        </button>
+        <div class="faq-body">
+          <div class="faq-body-in">
+            <p>For life-safety emergencies (fire, gas, flooding), call 911 first. Then reach our 24/7 emergency property management line — a manager is always on call for Orca tenants. Contact details are in your welcome letter and tenant portal.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ TESTIMONIALS ══ -->
+<section class="section section-dark">
+  <div class="container">
+    <div class="sec-head light reveal">
+      <span class="tag">Word of Mouth</span>
+      <h2>What Our Tenants Say</h2>
+      <p>Real reviews from people who currently rent with us across Vancouver and the Lower Mainland.</p>
+    </div>
+
+    <div class="testi-grid">
+
+      <div class="testi-card reveal d1">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"Honestly the smoothest rental experience I've ever had. The team was responsive from day one and a maintenance request I sent on a Saturday was handled by Monday morning."</p>
+        <div class="testi-foot">
+          <div class="testi-av">ME</div>
+          <div>
+            <div class="testi-name">Magdalena E.</div>
+            <div class="testi-loc">Tenant since 2023 · Yaletown</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal d2">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"Renting through Orca feels nothing like the horror stories friends tell. My property manager actually remembers me, and renewing my lease took about ten minutes."</p>
+        <div class="testi-foot">
+          <div class="testi-av dark2">LZ</div>
+          <div>
+            <div class="testi-name">Laila Z.</div>
+            <div class="testi-loc">Tenant since 2022 · Mount Pleasant</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal d3">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"Found a place I love in under two weeks. The online portal makes paying rent and submitting requests genuinely easy — no chasing anyone for anything."</p>
+        <div class="testi-foot">
+          <div class="testi-av mid2">OD</div>
+          <div>
+            <div class="testi-name">Omid D.</div>
+            <div class="testi-loc">Tenant since 2024 · Kitsilano</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ CTA BAND ══ -->
+<section class="cta-band">
+  <div class="container">
+    <h2>Ready to Find Your Next Home in Vancouver?</h2>
+    <p>Browse hundreds of carefully maintained rentals across the Lower Mainland — updated weekly.</p>
+    <div class="cta-row">
+      <a href="https://orcarealty.ca/for-rent/" class="outline-btn">Browse All Rentals &nbsp;→</a>
+      <a href="https://orcarealty.ca/contact/" class="dark-btn">Talk to an Agent</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ FOOTER ══ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot-grid">
+
+      <!-- Brand -->
+      <div>
+        <img src="https://orcarealty.ca/wp-content/uploads/2020/10/orca-realty-logo.png" alt="Orca Realty Inc." style="height:56px;width:auto;filter:brightness(0) invert(1);opacity:0.85;"/>
+        <p class="ft-tag">Vancouver-based property management with a portfolio of carefully maintained homes across the Lower Mainland and Fraser Valley.</p>
+        <div class="socials">
+          <a href="https://www.facebook.com/orcarealtyvancouver" class="soc" aria-label="Facebook">
+            <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/orcarealty" class="soc" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="#" class="soc" aria-label="X / Twitter">
+            <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/company/orca-realty-inc" class="soc" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+          <a href="#" class="soc" aria-label="YouTube">
+            <svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 00-1.95 1.96A29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.41 19.54C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.96A29 29 0 0023 12a29 29 0 00-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="white"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Discover -->
+      <div class="ft-col">
+        <h4>Discover</h4>
+        <div class="ft-links">
+          <a href="https://orcarealty.ca/vancouver-rentals/">Vancouver</a>
+          <a href="https://orcarealty.ca/burnaby-rentals/">Burnaby</a>
+          <a href="https://orcarealty.ca/north-vancouver-rentals/">North Vancouver</a>
+          <a href="https://orcarealty.ca/west-vancouver-rentals/">West Vancouver</a>
+          <a href="https://orcarealty.ca/lower-mainland-rentals/">Lower Mainland</a>
+          <a href="https://orcarealty.ca/fraser-valley-rentals/">Fraser Valley</a>
+          <a href="https://orcarealty.ca/luxury-rentals/">Luxury Rentals</a>
+        </div>
+      </div>
+
+      <!-- Company -->
+      <div class="ft-col">
+        <h4>Company</h4>
+        <div class="ft-links">
+          <a href="https://orcarealty.ca/">Home</a>
+          <a href="https://orcarealty.ca/about-us/">About Us</a>
+          <a href="https://orcarealty.ca/our-team/">Our Team</a>
+          <a href="https://orcarealty.ca/contact/">Contact</a>
+          <a href="https://orcarealty.ca/blog/">Blog</a>
+        </div>
+        <h4 style="margin-top:1.5rem;">Info</h4>
+        <div class="ft-links">
+          <a href="https://orcarealty.ca/landlords/">Landlords</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+
+      <!-- Offices -->
+      <div class="ft-col">
+        <h4>Our Offices</h4>
+        <div class="offices">
+          <div>
+            <div class="off-lbl">Burnaby Head Office</div>
+            <div class="off-addr">Unit 201 – 3997 Henning Dr<br>Burnaby, BC, V5C 6N5</div>
+          </div>
+          <div>
+            <div class="off-lbl">West Vancouver Office</div>
+            <div class="off-addr">Unit 213 – 2438 Marine Dr<br>West Vancouver, BC, V7V 1L2</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact -->
+      <div class="ft-col">
+        <h4>Contact Us</h4>
+        <div class="offices">
+          <div>
+            <div class="off-lbl">Phone</div>
+            <div class="off-addr"><a href="tel:+17788858330" style="color:rgba(255,255,255,0.55);">+1 (778) 885-8330</a></div>
+          </div>
+          <div>
+            <div class="off-lbl">Website</div>
+            <div class="off-addr"><a href="https://orcarealty.ca" style="color:rgba(255,255,255,0.55);">orcarealty.ca</a></div>
+          </div>
+          <div>
+            <div class="off-lbl">Tenant Portal</div>
+            <div class="off-addr"><a href="#portal" style="color:var(--green);">Access Portal →</a></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="foot-base">
+      <p>&copy; 2026 Orca Realty Inc. — All rights reserved. Licensed in British Columbia.</p>
+      <div class="legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to top -->
+<button id="bt" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+
+
+<script>
+  /* Mobile menu */
+  function toggleMobileMenu() {
+    const btn = document.getElementById('ham-btn');
+    const nav = document.getElementById('mobile-nav');
+    btn.classList.toggle('open');
+    nav.classList.toggle('open');
+  }
+
+  /* FAQ accordion — identical logic to owners page */
+  function toggleFaq(btn) {
+    const body = btn.nextElementSibling;
+    const isOpen = btn.classList.contains('open');
+    document.querySelectorAll('.faq-btn.open').forEach(b => {
+      b.classList.remove('open');
+      b.nextElementSibling.classList.remove('open');
+    });
+    if (!isOpen) {
+      btn.classList.add('open');
+      body.classList.add('open');
+    }
+  }
+
+  /* Back to top */
+  const bt = document.getElementById('bt');
+  window.addEventListener('scroll', () => {
+    bt.classList.toggle('show', window.scrollY > 400);
+  });
+
+  /* Scroll reveal */
+  const revealEls = document.querySelectorAll('.reveal');
+  const ro = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => ro.observe(el));
+</script>
+</body>
+</html>
